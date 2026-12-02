@@ -65,17 +65,7 @@ use bm25error
 // The vocabulary is sorted, so a term's position in it is a binary
 // search rather than a walk.
 fn term_index(terms: [Str], term: Str) -> ?Int []
-    var lo = 0
-    var hi = list.len(terms)
-    while lo < hi
-        let mid = lo + (hi - lo) / 2
-        if terms[mid] == term
-            return Some(mid)
-        elif terms[mid] < term
-            lo = mid + 1
-        else
-            hi = mid
-    None
+    list.binary_search_by(terms, t => (if t < term then -1 elif t == term then 0 else 1))
 
 // One posting: the term's place in the vocabulary and how many times
 // the document holds it.  The document count of the term goes up by one.

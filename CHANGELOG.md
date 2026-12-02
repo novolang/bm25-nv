@@ -5,6 +5,14 @@ All notable changes to bm25-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1 — 2026-12-02
+
+### Changed
+
+- Internal: `term_index` and `index_of` call `list.binary_search_by` in place of a hand-written loop each. The vocabulary is sorted and holds each term once, so the answers are those of the loops. 300,000 lookups in a vocabulary of 3,000 terms take 45 ms with the loop and 33 ms with the call. No public signature and no answer changed.
+
+This release requires novo 0.26.10 or later.
+
 ## 0.1.0 — 2026-10-10
 
 **The implementation.**  Every body the interface release published as

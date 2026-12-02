@@ -108,17 +108,7 @@ fn table_idfs(ix: bm25index.Bm25Index, p: bm25params.Bm25Params) -> [Float] []
 // A table's term list is the index's sorted vocabulary, so a query
 // term's entry is found by binary search.
 fn index_of(terms: [Str], term: Str) -> ?Int []
-    var lo = 0
-    var hi = list.len(terms)
-    while lo < hi
-        let mid = lo + (hi - lo) / 2
-        if terms[mid] == term
-            return Some(mid)
-        elif terms[mid] < term
-            lo = mid + 1
-        else
-            hi = mid
-    None
+    list.binary_search_by(terms, t => (if t < term then -1 elif t == term then 0 else 1))
 
 // What a term is worth in a document: its count divided by the length
 // normalisation, then saturated by the variant's formula.  A document
